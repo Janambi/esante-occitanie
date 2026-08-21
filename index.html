@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>L’Info e-Santé Occitanie</title>
+
+    <meta name="description"
+          content="Actualités, ressources et services du numérique en santé">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            color: #263238;
+        }
+
+        header {
+            background: white;
+            padding: 35px 20px;
+            text-align: center;
+            border-bottom: 1px solid #e1e5e8;
+        }
+
+        header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 18px;
+            color: #607d8b;
+        }
+
+        nav {
+            background: white;
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #e1e5e8;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #37474f;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .intro {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .intro h2 {
+            margin-bottom: 12px;
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #263238;
+            border: 1px solid #e1e5e8;
+        }
+
+        .card:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #607d8b;
+            line-height: 1.5;
+        }
+
+        footer {
+            margin-top: 60px;
+            padding: 25px;
+            text-align: center;
+            background: white;
+            color: #78909c;
+            border-top: 1px solid #e1e5e8;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>L’Info e-Santé Occitanie</h1>
+    <p>Actualités, ressources et services du numérique en santé</p>
+</header>
+
+<nav>
+    <a href="#">À la une</a>
+    <a href="#">Numérique en santé</a>
+    <a href="#">Services socles</a>
+    <a href="#">Ségur</a>
+    <a href="#">ESMS</a>
+    <a href="#">Occitanie</a>
+</nav>
+
+<main>
+
+    <section class="intro">
+        <h2>À la une</h2>
+        <p>
+            Retrouvez ici les principales actualités, informations
+            et ressources liées au numérique en santé.
+        </p>
+    </section>
+
+    <section class="categories">
+
+        <a href="#" class="card">
+            <h3>Numérique en santé</h3>
+            <p>
+                Actualités et informations sur la transformation
+                numérique du système de santé.
+            </p>
+        </a>
+
+        <a href="#" class="card">
+            <h3>Services socles</h3>
+            <p>
+                INS, MSSanté, DMP, Mon espace santé,
+                Pro Santé Connect et autres services socles.
+            </p>
+        </a>
+
+        <a href="#" class="card">
+            <h3>Ségur</h3>
+            <p>
+                Informations et actualités concernant les programmes
+                du Ségur du numérique en santé.
+            </p>
+        </a>
+
+        <a href="#" class="card">
+            <h3>ESMS</h3>
+            <p>
+                Actualités et ressources dédiées au numérique
+                dans les établissements et services médico-sociaux.
+            </p>
+        </a>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>L’Info e-Santé Occitanie</p>
+</footer>
+
+</body>
+</html>
