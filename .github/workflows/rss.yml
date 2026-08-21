@@ -1,1 +1,47 @@
+name: Mise à jour des actualités RSS
 
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-rss:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Récupérer les flux RSS
+        run: |
+          python - <<'PY'
+          import urllib.request
+
+          feeds = {
+              "ars-occitanie.xml": "https://www.occitanie.ars.sante.fr/rss.xml",
+              "sante-publique-france.xml": "https://www.santepubliquefrance.fr/rss/970",
+              "ans-smt.xml": "https://smt.esante.gouv.fr/rss/global.xml"
+          }
+
+          for filename, url in feeds.items():
+              try:
+                  print(f"Récupération : {url}")
+                  data = urllib.request.urlopen(url, timeout=30).read()
+                  with open(filename, "wb") as f:
+                      f.write(data)
+                  print(f"OK : {filename}")
+              except Exception as e:
+                  print(f"Erreur : {e}")
+          PY
+
+      - name: Enregistrer les nouveaux fichiers
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git diff --cached --quiet || git commit -m "Mise à jour des flux RSS"
+          git push
