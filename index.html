@@ -1,181 +1,111 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>L’Info e-Santé Occitanie</title>
-
-    <meta name="description"
-          content="Actualités, ressources et services du numérique en santé">
-
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #f5f7fa;
-            color: #263238;
-        }
-
-        header {
-            background: white;
-            padding: 35px 20px;
-            text-align: center;
-            border-bottom: 1px solid #e1e5e8;
-        }
-
-        header h1 {
-            font-size: 36px;
-            margin-bottom: 10px;
-        }
-
-        header p {
-            font-size: 18px;
-            color: #607d8b;
-        }
-
-        nav {
-            background: white;
-            padding: 15px;
-            text-align: center;
-            border-bottom: 1px solid #e1e5e8;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: #37474f;
-            margin: 0 15px;
-            font-weight: bold;
-        }
-
-        nav a:hover {
-            text-decoration: underline;
-        }
-
-        main {
-            max-width: 1100px;
-            margin: 40px auto;
-            padding: 0 20px;
-        }
-
-        .intro {
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            margin-bottom: 30px;
-        }
-
-        .intro h2 {
-            margin-bottom: 12px;
-        }
-
-        .categories {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-        }
-
-        .card {
-            background: white;
-            padding: 25px;
-            border-radius: 12px;
-            text-decoration: none;
-            color: #263238;
-            border: 1px solid #e1e5e8;
-        }
-
-        .card:hover {
-            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-        }
-
-        .card h3 {
-            margin-bottom: 10px;
-        }
-
-        .card p {
-            color: #607d8b;
-            line-height: 1.5;
-        }
-
-        footer {
-            margin-top: 60px;
-            padding: 25px;
-            text-align: center;
-            background: white;
-            color: #78909c;
-            border-top: 1px solid #e1e5e8;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veille e-santé – Occitanie</title>
+<style>
+  /* ===== COULEURS (à ajuster avec la charte exacte du GRADeS) ===== */
+  :root{
+    --bleu-fonce:#1B2F5E;   /* en-tête, titres */
+    --turquoise:#00A3AD;    /* accents, boutons */
+    --fond:#F3F6FA;         /* fond de page */
+    --texte:#1F2937;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--fond);color:var(--texte)}
+  header{background:var(--bleu-fonce);color:#fff;padding:28px 20px;border-bottom:6px solid var(--turquoise)}
+  header h1{margin:0;font-size:1.7rem}
+  header p{margin:6px 0 0;opacity:.85}
+  main{max-width:1100px;margin:0 auto;padding:20px}
+  .cat{margin:32px 0 12px;color:var(--bleu-fonce);font-size:1.3rem;
+       border-left:6px solid var(--turquoise);padding-left:10px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+  .source{background:#fff;border-radius:10px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .source h3{margin:0 0 10px;color:var(--bleu-fonce);font-size:1.05rem}
+  .item{padding:10px 0;border-top:1px solid #E5E9F0}
+  .item:first-of-type{border-top:none}
+  .date{font-size:.8rem;color:#6B7280}
+  .titre{margin:3px 0 6px;font-weight:bold;line-height:1.3}
+  .btn{display:inline-block;background:var(--turquoise);color:#fff;text-decoration:none;
+       padding:5px 12px;border-radius:6px;font-size:.85rem}
+  .btn:hover{background:var(--bleu-fonce)}
+  .info{font-size:.9rem;color:#6B7280}
+  footer{text-align:center;padding:24px;color:#6B7280;font-size:.85rem}
+</style>
 </head>
-
 <body>
-
 <header>
-    <h1>L’Info e-Santé Occitanie</h1>
-    <p>Actualités, ressources et services du numérique en santé</p>
+  <h1>Veille e-santé – Occitanie</h1>
+  <p>Actualités des sources officielles du numérique en santé</p>
 </header>
+<main id="contenu"></main>
+<footer>Page de veille non officielle. Les contenus appartiennent à leurs sources. <span id="maj"></span></footer>
 
-<nav>
-    <a href="#">À la une</a>
-    <a href="#">Numérique en santé</a>
-    <a href="#">Services socles</a>
-    <a href="#">Ségur</a>
-    <a href="#">ESMS</a>
-    <a href="#">Occitanie</a>
-</nav>
+<script>
+const NB_ARTICLES = 5;
 
-<main>
+// rss = adresse du flux ; si absent, on affiche seulement un lien vers le site
+const CATEGORIES = [
+  { nom: "Actualités nationales", sources: [
+    { nom: "ANS – Agence du Numérique en Santé", rss: "[esante.gouv.fr](https://esante.gouv.fr/rss.xml)", site: "[esante.gouv.fr](https://esante.gouv.fr/actualites)" },
+    { nom: "Ministère de la Santé", rss: "[social-sante.gouv.fr](https://social-sante.gouv.fr/spip.php?page=backend)", site: "[sante.gouv.fr](https://sante.gouv.fr/actualites-presse/actualites-du-ministere/)" }
+  ]},
+  { nom: "Occitanie", sources: [
+    { nom: "e-santé Occitanie (GRADeS)", site: "[esante-occitanie.fr](https://www.esante-occitanie.fr/actualites/)" },
+    { nom: "ARS Occitanie", site: "[occitanie.ars.sante.fr](https://www.occitanie.ars.sante.fr/liste-actualites)" }
+  ]},
+  { nom: "Cybersécurité", sources: [
+    { nom: "CERT Santé – Actualités", rss: "[cyberveille.esante.gouv.fr](https://cyberveille.esante.gouv.fr/actualites/rss.xml)", site: "[cyberveille.esante.gouv.fr](https://cyberveille.esante.gouv.fr/liste/actualites)" },
+    { nom: "CERT Santé – Alertes", rss: "[cyberveille.esante.gouv.fr](https://cyberveille.esante.gouv.fr/alertes-et-vulnerabilites/rss.xml)", site: "[cyberveille.esante.gouv.fr](https://cyberveille.esante.gouv.fr/alertes-et-vulnerabilites)" }
+  ]},
+  { nom: "Services socles et référentiels", sources: [
+    { nom: "Terminologies ANS", rss: "[smt.esante.gouv.fr](https://smt.esante.gouv.fr/rss/global.xml)", site: "[smt.esante.gouv.fr](https://smt.esante.gouv.fr/flux-rss-global)" }
+  ]}
+];
 
-    <section class="intro">
-        <h2>À la une</h2>
-        <p>
-            Retrouvez ici les principales actualités, informations
-            et ressources liées au numérique en santé.
-        </p>
-    </section>
+function lienSur(u){ return /^https?:\/\//i.test(u) ? u : "#"; }
+function el(tag, cls, txt){ const e=document.createElement(tag); if(cls) e.className=cls; if(txt) e.textContent=txt; return e; }
+function bouton(url, texte){ const a=el("a","btn",texte); a.href=lienSur(url); a.target="_blank"; a.rel="noopener"; return a; }
+function formatDate(s){ const d=new Date(s.replace(" ","T")+"Z"); return isNaN(d)?"":d.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"}); }
 
-    <section class="categories">
+async function chargerSource(src, boite){
+  if(!src.rss){
+    boite.appendChild(el("p","info","Pas de flux automatique disponible pour cette source."));
+    boite.appendChild(bouton(src.site,"Voir les actualités"));
+    return;
+  }
+  try{
+    const r = await fetch("[api.rss2json.com](https://api.rss2json.com/v1/api.json?rss_url=)"+encodeURIComponent(src.rss));
+    const data = await r.json();
+    if(data.status!=="ok" || !data.items.length) throw new Error("vide");
+    data.items.slice(0,NB_ARTICLES).forEach(it=>{
+      const d=el("div","item");
+      d.appendChild(el("div","date",formatDate(it.pubDate)));
+      d.appendChild(el("div","titre",it.title));
+      d.appendChild(bouton(it.link,"Lire l'article"));
+      boite.appendChild(d);
+    });
+  }catch(e){
+    boite.appendChild(el("p","info","Flux momentanément indisponible."));
+    boite.appendChild(bouton(src.site,"Consulter le site"));
+  }
+}
 
-        <a href="#" class="card">
-            <h3>Numérique en santé</h3>
-            <p>
-                Actualités et informations sur la transformation
-                numérique du système de santé.
-            </p>
-        </a>
+const main = document.getElementById("contenu");
+CATEGORIES.forEach(cat=>{
+  main.appendChild(el("h2","cat",cat.nom));
+  const grid=el("div","grid"); main.appendChild(grid);
+  cat.sources.forEach(src=>{
+    const boite=el("div","source"); boite.appendChild(el("h3",null,src.nom));
+    grid.appendChild(boite); chargerSource(src,boite);
+  });
+});
+document.getElementById("maj").textContent = "Actualisé le " + new Date().toLocaleString("fr-FR");
+</script>
+</body>
+</html>
 
-        <a href="#" class="card">
-            <h3>Services socles</h3>
-            <p>
-                INS, MSSanté, DMP, Mon espace santé,
-                Pro Santé Connect et autres services socles.
-            </p>
-        </a>
-
-        <a href="#" class="card">
-            <h3>Ségur</h3>
-            <p>
-                Informations et actualités concernant les programmes
-                du Ségur du numérique en santé.
-            </p>
-        </a>
-
-        <a href="#" class="card">
-            <h3>ESMS</h3>
-            <p>
-                Actualités et ressources dédiées au numérique
-                dans les établissements et services médico-sociaux.
-            </p>
-        </a>
-
-    </section>
-
-</main>
 
 <footer>
     <p>L’Info e-Santé Occitanie</p>
